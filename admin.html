@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-lamp="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Admin Dashboard — CraveBox Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ff4d2e'/%3E%3Cpath d='M9 19h18a9 9 0 0 1-18 0Z' fill='%23ffffff'/%3E%3Cpath d='M13 13c0-2 2-2.5 2-4.5M18 12c0-2 2-2.5 2-4.5M23 13c0-2 2-2.5 2-4.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="lamp-widget" id="lampWidget">
+    <div class="lamp-shade"><div class="lamp-bulb"></div></div>
+    <div class="lamp-rope-wrap" id="lampRope" role="button" tabindex="0" aria-label="Pull rope down to switch Day and Night theme">
+      <div class="lamp-cord" id="lampCord"></div>
+      <div class="lamp-handle"></div>
+    </div>
+    <span class="lamp-hint" id="lampHint">Pull cord down to switch theme</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+            <path d="M4.5 13h15a7.5 7.5 0 0 1-15 0Z" fill="currentColor" />
+            <path d="M8.5 9.5c0-1.4 1.3-1.8 1.3-3.2M12 8.5c0-1.4 1.3-1.8 1.3-3.2M15.5 9.5c0-1.4 1.3-1.8 1.3-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>CraveBox Kitchen</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="track.html" class="nav-link">Track Order</a></li>
+        <li><a href="about.html" class="nav-link">Standards</a></li>
+        <li><a href="contact.html" class="nav-link">Catering</a></li>
+        <li><a href="admin.html" class="nav-link active">Kitchen</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="tag" id="adminStatusBadge">Kitchen Hub</span>
+        <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn" hidden>Sign Out</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- Admin Sign-In Gate -->
+        <div id="adminLoginGate" class="card" style="max-width:480px; margin:2rem auto;">
+          <span class="eyebrow">Kitchen Operations</span>
+          <h1 style="font-size:1.9rem; margin-bottom:0.5rem;">Chef &amp; Dispatch Sign-In</h1>
+          <p style="margin-bottom:1.25rem;">Sign in with your Kitchen Admin account to manage live orders, probe temperatures, menu items, and catering requests.</p>
+
+          <form id="adminLoginForm" class="form-grid">
+            <div class="field">
+              <label for="adminEmail">Chef Email</label>
+              <input id="adminEmail" type="email" class="input" placeholder="chef@hearthanddash.local" required />
+            </div>
+            <div class="field">
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" type="password" class="input" placeholder="••••••••" required />
+            </div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Enter Kitchen Hub</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fillDemoAdminBtn">Fill Demo Chef Login</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Admin Workspace -->
+        <div id="adminWorkspace" hidden>
+          <div class="admin-head">
+            <div>
+              <span class="eyebrow" id="adminSseStatus">● Live Dispatch Feed Active</span>
+              <h1 style="font-size:clamp(1.8rem, 3vw, 2.5rem); margin:0;">Kitchen Command Center</h1>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">↻ Refresh</button>
+          </div>
+
+          <div class="admin-kpi-grid" id="adminKpiGrid">
+            <div class="card"><span class="tag">Total Revenue</span><strong class="kpi-val" id="kpiRevenue">$0.00</strong></div>
+            <div class="card"><span class="tag">Active Kitchen Queue</span><strong class="kpi-val" id="kpiActive">0</strong></div>
+            <div class="card"><span class="tag">Live Menu Dishes</span><strong class="kpi-val" id="kpiMenu">0</strong></div>
+            <div class="card"><span class="tag">New Catering Leads</span><strong class="kpi-val" id="kpiCatering">0</strong></div>
+          </div>
+
+          <div class="filter-bar" id="adminTabs" style="margin-top:2rem;">
+            <button type="button" class="filter-btn active" data-admin-tab="orders">Live Order Queue</button>
+            <button type="button" class="filter-btn" data-admin-tab="menu">Menu Manager</button>
+            <button type="button" class="filter-btn" data-admin-tab="catering">Catering Requests</button>
+          </div>
+
+          <!-- Tab 1: Live Orders -->
+          <div id="adminTabOrders">
+            <div class="filter-bar" id="orderStatusFilters">
+              <button type="button" class="choice-pill active" data-order-filter="all">All Orders</button>
+              <button type="button" class="choice-pill" data-order-filter="received">Received</button>
+              <button type="button" class="choice-pill" data-order-filter="firing">Firing</button>
+              <button type="button" class="choice-pill" data-order-filter="temp_check">Temp Check</button>
+              <button type="button" class="choice-pill" data-order-filter="out_for_delivery">Out for Delivery</button>
+              <button type="button" class="choice-pill" data-order-filter="delivered">Delivered</button>
+            </div>
+            <div id="adminOrdersList" class="admin-orders-grid"></div>
+          </div>
+
+          <!-- Tab 2: Menu Manager -->
+          <div id="adminTabMenu" hidden>
+            <div class="card" style="margin-bottom:1.75rem;">
+              <h3 style="margin-bottom:1rem;">Add New Dish to Storefront</h3>
+              <form id="addDishForm" class="admin-add-grid">
+                <div class="field">
+                  <label for="dishName">Dish Name</label>
+                  <input id="dishName" type="text" class="input" placeholder="Smoky Tandoor Wrap" required />
+                </div>
+                <div class="field">
+                  <label for="dishBrand">Brand</label>
+                  <select id="dishBrand" class="select-input">
+                    <option value="Wok & Ember">Wok &amp; Ember</option>
+                    <option value="Saffron & Clay">Saffron &amp; Clay</option>
+                    <option value="Pesto & Crust">Pesto &amp; Crust</option>
+                    <option value="GreenFork Lab">GreenFork Lab</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dishCategory">Category</label>
+                  <select id="dishCategory" class="select-input">
+                    <option value="bowls">Asian Bowls</option>
+                    <option value="curries">Curries &amp; Wraps</option>
+                    <option value="flatbreads">Flatbreads</option>
+                    <option value="salads">Salads &amp; Coolers</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dishPrice">Price ($)</label>
+                  <input id="dishPrice" type="number" step="0.25" min="1" class="input" placeholder="14.50" required />
+                </div>
+                <div class="field">
+                  <label for="dishKcal">Calories</label>
+                  <input id="dishKcal" type="number" min="10" class="input" value="580" />
+                </div>
+                <div class="field">
+                  <label for="dishSvg">Bowl Artwork</label>
+                  <select id="dishSvg" class="select-input">
+                    <option value="noodles">Noodles Bowl</option>
+                    <option value="tikka">Curry / Tikka Bowl</option>
+                    <option value="flatbread">Flatbread</option>
+                    <option value="quinoa">Salad Bowl</option>
+                    <option value="gochujang">Crunch Bowl</option>
+                    <option value="cooler">Cold-Pressed Cooler</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label for="dishDesc">Short Description</label>
+                  <input id="dishDesc" type="text" class="input" placeholder="Charred protein wrapped in warm flatbread with mint crema." required />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">+ Publish Dish</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="adminMenuList" class="grid-3"></div>
+          </div>
+
+          <!-- Tab 3: Catering Inquiries -->
+          <div id="adminTabCatering" hidden>
+            <div id="adminCateringList" class="admin-orders-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

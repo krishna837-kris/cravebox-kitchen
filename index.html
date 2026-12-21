@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" data-lamp="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraveBox Kitchen — Hot Bowls &amp; Express Cloud Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ff4d2e'/%3E%3Cpath d='M9 19h18a9 9 0 0 1-18 0Z' fill='%23ffffff'/%3E%3Cpath d='M13 13c0-2 2-2.5 2-4.5M18 12c0-2 2-2.5 2-4.5M23 13c0-2 2-2.5 2-4.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <!-- Draggable Pull-Cord Lamp (Day / Night Theme Switcher) -->
+  <div class="lamp-widget" id="lampWidget">
+    <div class="lamp-shade">
+      <div class="lamp-bulb"></div>
+    </div>
+    <div class="lamp-rope-wrap" id="lampRope" role="button" tabindex="0" aria-label="Pull rope down to switch Day and Night theme">
+      <div class="lamp-cord" id="lampCord"></div>
+      <div class="lamp-handle"></div>
+    </div>
+    <span class="lamp-hint" id="lampHint">Pull cord down to switch theme</span>
+  </div>
+
+  <!-- Top Promo Strip -->
+  <div class="promo-bar">
+    🔥 <strong>FREE Express Drop</strong> over $30
+    <button type="button" class="promo-tag promo-copy-btn" data-promo-code="CRISP20" title="Click to apply CRISP20 for 20% off">CRISP20</button>
+    for 20% off your first bowl • Pull the hanging lamp cord to switch Day / Night
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+            <path d="M4.5 13h15a7.5 7.5 0 0 1-15 0Z" fill="currentColor" />
+            <path d="M8.5 9.5c0-1.4 1.3-1.8 1.3-3.2M12 8.5c0-1.4 1.3-1.8 1.3-3.2M15.5 9.5c0-1.4 1.3-1.8 1.3-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>CraveBox Kitchen</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#builder" class="nav-link">Spin &amp; Build</a></li>
+        <li><a href="track.html" class="nav-link">Track Order</a></li>
+        <li><a href="about.html" class="nav-link">Standards</a></li>
+        <li><a href="contact.html" class="nav-link">Catering</a></li>
+        <li><a href="admin.html" class="nav-link">Kitchen</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="openAuthBtn">Sign In</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openTrayBtn">
+          Tray <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Spotlight -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">4 Chef Concepts • 1 Express Hub</span>
+          <h1>
+            Craving-worthy bowls,
+            <span class="hero-accent">fired fresh</span>
+            &amp; dropped hot.
+          </h1>
+          <p class="hero-lead">
+            Wok-seared noodles, slow-simmered curries, 48-hour sourdough flatbreads, and macro bowls—cooked to order and dispatched in 25 minutes.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary btn-lg">Order Hot Now</a>
+            <a href="#builder" class="btn btn-outline btn-lg">Spin or Build Bowl</a>
+            <button type="button" class="btn btn-ghost btn-lg" data-open-modal="demoModal">
+              Live Kitchen →
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <span class="stat-value">25 min</span>
+              <span class="stat-label">Avg. Hot Drop</span>
+            </div>
+            <div>
+              <span class="stat-value">4.9 ★</span>
+              <span class="stat-label">12,400+ Reviews</span>
+            </div>
+            <div>
+              <span class="stat-value">2:00 AM</span>
+              <span class="stat-label">Late-Night Firing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Platter Stage -->
+        <aside class="hero-stage">
+          <span class="float-badge top-left">⚡ 22 min drop</span>
+          <span class="float-badge top-right">● 14 bowls firing</span>
+
+          <div class="hero-platter-wrap">
+            <svg class="hero-platter-svg" viewBox="0 0 260 260" aria-hidden="true">
+              <defs>
+                <radialGradient id="bowlGrad" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#fff7ed" />
+                  <stop offset="100%" stop-color="#fed7aa" />
+                </radialGradient>
+              </defs>
+              <circle cx="130" cy="135" r="106" fill="#ff4d2e" />
+              <circle cx="130" cy="130" r="95" fill="url(#bowlGrad)" stroke="#ffffff" stroke-width="4" />
+              <circle cx="130" cy="130" r="80" fill="#fef3c7" />
+              <ellipse cx="95" cy="108" rx="28" ry="18" transform="rotate(-18 95 108)" fill="#c93616" />
+              <ellipse cx="105" cy="118" rx="26" ry="16" transform="rotate(-12 105 118)" fill="#ff4d2e" />
+              <path d="M138 78 C170 72, 192 98, 178 124 C162 128, 142 106, 138 78 Z" fill="#16a34a" />
+              <circle cx="164" cy="148" r="22" fill="#84cc16" />
+              <circle cx="164" cy="148" r="10" fill="#78350f" />
+              <ellipse cx="102" cy="162" rx="22" ry="18" fill="#ffffff" stroke="#fde68a" stroke-width="3" />
+              <circle cx="102" cy="162" r="9" fill="#f59e0b" />
+              <circle cx="132" cy="128" r="5" fill="#dc2626" />
+              <line x1="168" y1="32" x2="226" y2="176" stroke="#451a03" stroke-width="5" stroke-linecap="round" />
+              <line x1="184" y1="28" x2="234" y2="172" stroke="#78350f" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="stage-footer">
+            <div>
+              <strong style="display:block;">Chef's Teriyaki Fire Bowl</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">Wok &amp; Ember • 640 kcal • Bestseller</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-add-item="Chef's Teriyaki Fire Bowl"
+              data-add-price="15.50"
+            >
+              + Add $15.50
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dual-Direction Moving Side-to-Side Marquee -->
+    <section class="marquee-section" aria-label="Live moving kitchen highlights">
+      <div class="marquee-track">
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍜 Chili Sesame Noodles</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> ⚡ 25-Min Express Dispatch</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍛 Charred Tikka Bowls</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍕 48h Sourdough Flatbreads</a>
+        <a href="#builder" class="marquee-chip"><span class="marquee-dot"></span> 🎡 Spin the Craving Wheel</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🥗 38g+ Protein Macro Bowls</a>
+        <!-- Duplicated for seamless loop -->
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍜 Chili Sesame Noodles</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> ⚡ 25-Min Express Dispatch</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍛 Charred Tikka Bowls</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍕 48h Sourdough Flatbreads</a>
+        <a href="#builder" class="marquee-chip"><span class="marquee-dot"></span> 🎡 Spin the Craving Wheel</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🥗 38g+ Protein Macro Bowls</a>
+      </div>
+
+      <div class="marquee-track reverse">
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🌶️ Gochujang Crunch Bowl</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍹 Yuzu Cold-Pressed Coolers</a>
+        <a href="#builder" class="marquee-chip"><span class="marquee-dot"></span> 🛠️ Build Your Custom Bowl</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🌙 Open Late Until 2:00 AM</a>
+        <a href="#plans" class="marquee-chip"><span class="marquee-dot"></span> 📦 Weekday Tiffin Passes</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> ♻️ Compostable Thermal Boxes</a>
+        <!-- Duplicated for seamless loop -->
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🌶️ Gochujang Crunch Bowl</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🍹 Yuzu Cold-Pressed Coolers</a>
+        <a href="#builder" class="marquee-chip"><span class="marquee-dot"></span> 🛠️ Build Your Custom Bowl</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> 🌙 Open Late Until 2:00 AM</a>
+        <a href="#plans" class="marquee-chip"><span class="marquee-dot"></span> 📦 Weekday Tiffin Passes</a>
+        <a href="#menu" class="marquee-chip"><span class="marquee-dot"></span> ♻️ Compostable Thermal Boxes</a>
+      </div>
+    </section>
+
+    <!-- Horizontal Moving Slide Dish Reel -->
+    <section class="section" id="reel">
+      <div class="container">
+        <div class="reel-header">
+          <div>
+            <span class="eyebrow">Sliding Drops</span>
+            <h2 style="font-size:clamp(1.8rem, 3vw, 2.5rem); margin-bottom:0.35rem;">Trending right now</h2>
+            <p style="margin:0;">Auto-sliding side reel—hover to pause, or use the arrows to glide sideways.</p>
+          </div>
+          <div class="reel-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="reelPrev" aria-label="Slide left">←</button>
+            <button type="button" class="btn btn-outline btn-sm" id="reelNext" aria-label="Slide right">→</button>
+          </div>
+        </div>
+
+        <div class="reel-viewport" id="reelViewport">
+          <article class="card card-hover reel-slide">
+            <div>
+              <span class="tag">🔥 Drop #01</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Crispy Lotus Bao Trio</h3>
+              <p style="font-size:0.9rem;">Steamed pillow bao with honey-chili lotus stem and pickled slaw.</p>
+            </div>
+            <div class="dish-footer">
+              <strong class="dish-price">$11.50</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-item="Crispy Lotus Bao Trio" data-add-price="11.50">+ Add</button>
+            </div>
+          </article>
+
+          <article class="card card-hover reel-slide">
+            <div>
+              <span class="tag">⚡ Late Night</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Truffle Burrata Melt</h3>
+              <p style="font-size:0.9rem;">48-hour sourdough folded around melted mozzarella and truffle oil.</p>
+            </div>
+            <div class="dish-footer">
+              <strong class="dish-price">$14.75</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-item="Truffle Burrata Melt" data-add-price="14.75">+ Add</button>
+            </div>
+          </article>
+
+          <article class="card card-hover reel-slide">
+            <div>
+              <span class="tag">💪 42g Protein</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Smoky Peri-Peri Bowl</h3>
+              <p style="font-size:0.9rem;">Charred chicken, cilantro lime rice, roasted corn, and garlic crema.</p>
+            </div>
+            <div class="dish-footer">
+              <strong class="dish-price">$15.25</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-item="Smoky Peri-Peri Bowl" data-add-price="15.25">+ Add</button>
+            </div>
+          </article>
+
+          <article class="card card-hover reel-slide">
+            <div>
+              <span class="tag">🥤 Gen-Z Fav</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Iced Matcha Yuzu Fizz</h3>
+              <p style="font-size:0.9rem;">Ceremonial-grade matcha layered over sparkling yuzu citrus.</p>
+            </div>
+            <div class="dish-footer">
+              <strong class="dish-price">$5.50</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-item="Iced Matcha Yuzu Fizz" data-add-price="5.50">+ Add</button>
+            </div>
+          </article>
+
+          <article class="card card-hover reel-slide">
+            <div>
+              <span class="tag">🌶️ Extra Crunch</span>
+              <h3 style="margin:0.75rem 0 0.35rem;">Korean Loaded Fries</h3>
+              <p style="font-size:0.9rem;">Gochujang mayo, crispy shallots, toasted sesame, and scallions.</p>
+            </div>
+            <div class="dish-footer">
+              <strong class="dish-price">$8.25</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-add-item="Korean Loaded Fries" data-add-price="8.25">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Brands Grid (Unified Color Story) -->
+    <section class="section section-muted" id="brands">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">4 Concepts • 1 Kitchen</span>
+          <h2>One common flavor standard, four kitchens</h2>
+          <p>Order across all four brands in one single delivery bag.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-featured card-hover reveal">
+            <div>
+              <span class="bento-tag">Flagship Concept</span>
+              <h3 style="font-size:1.75rem; margin-top:0.85rem;">🍜 Wok &amp; Ember</h3>
+              <p>High-flame street noodles, caramelized teriyaki rice bowls, and house-infused chili oil fired at 300°C.</p>
+            </div>
+            <div>
+              <div style="font-size:0.88rem; opacity:0.9; margin-bottom:0.85rem;">
+                ★ 4.9 Rating • Most ordered after 9 PM
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-filter-jump="bowls">
+                Shop Wok &amp; Ember →
+              </button>
+            </div>
+          </article>
+
+          <article class="bento-card card-hover reveal">
+            <div>
+              <span class="bento-tag">Tandoor &amp; Spice</span>
+              <h3 style="margin-top:0.75rem;">🍛 Saffron &amp; Clay</h3>
+              <p>Slow-simmered makhani gravies, smoky charred tikka, and fragrant saffron basmati.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-filter-jump="curries">
+              Explore Curries →
+            </button>
+          </article>
+
+          <article class="bento-card card-hover reveal">
+            <div>
+              <span class="bento-tag">48h Ferment</span>
+              <h3 style="margin-top:0.75rem;">🍕 Pesto &amp; Crust</h3>
+              <p>Blistered sourdough flatbreads, fresh burrata melts, and roasted garlic oils.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-filter-jump="flatbreads">
+              Explore Flatbreads →
+            </button>
+          </article>
+
+          <article class="bento-card bento-wide card-hover reveal">
+            <div>
+              <span class="bento-tag">Macro &amp; Fresh</span>
+              <h3 style="margin-top:0.65rem;">🥗 GreenFork Lab</h3>
+              <p style="margin-bottom:0;">High-protein grain salads, roasted chickpeas, and zero-sugar cold-pressed coolers.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-filter-jump="salads">
+              View Salads →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Menu (Unified Surface & Consistent Hover) -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Menu</span>
+          <h2>Crafted to stay hot &amp; crisp</h2>
+          <p>Hover any dish for ingredients &amp; macros, or add straight to your tray.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter menu categories">
+          <button type="button" class="filter-btn active" data-filter="all">All Dishes</button>
+          <button type="button" class="filter-btn" data-filter="bowls">Asian Bowls</button>
+          <button type="button" class="filter-btn" data-filter="curries">Curries &amp; Wraps</button>
+          <button type="button" class="filter-btn" data-filter="flatbreads">Flatbreads</button>
+          <button type="button" class="filter-btn" data-filter="salads">Salads &amp; Coolers</button>
+        </div>
+
+        <div class="grid-3" id="menuGrid">
+          <article class="card dish-card card-hover" data-category="bowls">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">Wok &amp; Ember</span>
+                <span class="tag">🌶 Spicy</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="64" r="46" fill="#121215" />
+                <circle cx="60" cy="62" r="39" fill="#fff7ed" />
+                <path d="M32 58 Q60 44 88 58 Q60 72 32 58" fill="#f59e0b" />
+                <path d="M34 68 Q60 54 86 68" stroke="#ff4d2e" stroke-width="5" fill="none" stroke-linecap="round" />
+                <circle cx="48" cy="48" r="8" fill="#16a34a" />
+                <circle cx="74" cy="48" r="8" fill="#ff4d2e" />
+                <line x1="78" y1="16" x2="106" y2="82" stroke="#451a03" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Chili Sesame Noodles — Hand-pulled wheat noodles, wok-charred bok choy, crispy shallots, toasted sesame, and house chili oil (620 kcal • 15 min prep).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.9 (410)</span><span>• 15 min</span><span>• 620 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Chili Sesame Noodles</h3>
+                  <span class="dish-price">$13.50</span>
+                </div>
+                <p>Wok-tossed noodles with charred bok choy, scallions, and smoky chili oil.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">Vegan</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Chili Sesame Noodles" data-add-price="13.50">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dish-card card-hover" data-category="curries">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">Saffron &amp; Clay</span>
+                <span class="tag">Bestseller</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="64" r="46" fill="#121215" />
+                <circle cx="60" cy="62" r="39" fill="#fffbeb" />
+                <path d="M26 64 A34 34 0 0 0 94 64 Z" fill="#ff4d2e" />
+                <circle cx="48" cy="72" r="7" fill="#9a3412" />
+                <circle cx="68" cy="76" r="6" fill="#c2410c" />
+                <ellipse cx="60" cy="48" rx="22" ry="12" fill="#fde68a" />
+                <circle cx="58" cy="46" r="4" fill="#16a34a" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Charred Tikka Rice Bowl — Tandoor-roasted protein, velvet tomato-fenugreek makhani sauce, saffron basmati, and pickled onions (710 kcal • 38g protein).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.9 (680)</span><span>• 18 min</span><span>• 710 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Charred Tikka Rice Bowl</h3>
+                  <span class="dish-price">$15.00</span>
+                </div>
+                <p>Velvet makhani gravy over saffron basmati with mint chutney and slaw.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">38g Protein</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Charred Tikka Rice Bowl" data-add-price="15.00">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dish-card card-hover" data-category="flatbreads">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">Pesto &amp; Crust</span>
+                <span class="tag">Veg</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="62" r="45" fill="#d97706" />
+                <circle cx="60" cy="62" r="37" fill="#ff4d2e" />
+                <circle cx="60" cy="62" r="33" fill="#fef08a" />
+                <circle cx="46" cy="52" r="7" fill="#ffffff" />
+                <circle cx="72" cy="56" r="8" fill="#ffffff" />
+                <circle cx="58" cy="76" r="7" fill="#ffffff" />
+                <ellipse cx="48" cy="70" rx="5" ry="3" fill="#16a34a" />
+                <ellipse cx="72" cy="44" rx="5" ry="3" fill="#16a34a" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Pesto Burrata Flatbread — 48-hour sourdough crust, San Marzano tomatoes, fresh basil pesto, creamy burrata, and aged parmesan (680 kcal).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.8 (320)</span><span>• 16 min</span><span>• 680 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Pesto Burrata Flatbread</h3>
+                  <span class="dish-price">$14.25</span>
+                </div>
+                <p>Crisp fermented sourdough topped with basil pesto, burrata, and blistered tomatoes.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">Vegetarian</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Pesto Burrata Flatbread" data-add-price="14.25">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dish-card card-hover" data-category="salads">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">GreenFork Lab</span>
+                <span class="tag">High-Protein</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="62" r="45" fill="#121215" />
+                <circle cx="60" cy="62" r="38" fill="#ecfdf5" />
+                <circle cx="48" cy="54" r="14" fill="#22c55e" />
+                <circle cx="72" cy="54" r="13" fill="#84cc16" />
+                <circle cx="60" cy="74" r="14" fill="#ff4d2e" />
+                <circle cx="72" cy="72" r="6" fill="#fde047" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Harvest Quinoa Bowl — Herb-roasted sweet potato, avocado, crispy chickpeas, baby kale, toasted pumpkin seeds, and lemon-tahini dressing (540 kcal).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.9 (295)</span><span>• 12 min</span><span>• 540 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Harvest Quinoa Bowl</h3>
+                  <span class="dish-price">$12.75</span>
+                </div>
+                <p>Roasted sweet potato, crispy chickpeas, avocado, and zesty lemon-tahini.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">Gluten-Free</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Harvest Quinoa Bowl" data-add-price="12.75">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dish-card card-hover" data-category="bowls">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">Wok &amp; Ember</span>
+                <span class="tag">Chef's Pick</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="62" r="45" fill="#121215" />
+                <circle cx="60" cy="62" r="38" fill="#fff7ed" />
+                <rect x="38" y="42" width="22" height="18" rx="6" fill="#dc2626" />
+                <rect x="62" y="46" width="20" height="16" rx="6" fill="#ff4d2e" />
+                <circle cx="52" cy="74" r="12" fill="#22c55e" />
+                <circle cx="74" cy="74" r="9" fill="#fde047" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Gochujang Crunch Bowl — Sweet-heat Korean glaze over sticky jasmine rice with quick-pickled cucumber, kimchi slaw, and sesame seeds (660 kcal).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.8 (512)</span><span>• 15 min</span><span>• 660 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Gochujang Crunch Bowl</h3>
+                  <span class="dish-price">$14.50</span>
+                </div>
+                <p>Sweet-heat Korean glaze over jasmine rice with crunchy pickled cucumbers.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">Medium Heat</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Gochujang Crunch Bowl" data-add-price="14.50">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dish-card card-hover" data-category="salads">
+            <div class="dish-visual">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="tag">Coolers</span>
+                <span class="tag">0g Sugar</span>
+              </div>
+              <svg class="dish-art" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M40 30 L80 30 L72 96 L48 96 Z" fill="#fef08a" stroke="#ff4d2e" stroke-width="3" />
+                <circle cx="58" cy="54" r="8" fill="#fde047" />
+                <ellipse cx="66" cy="44" rx="8" ry="4" fill="#16a34a" />
+                <line x1="68" y1="16" x2="58" y2="80" stroke="#ff4d2e" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <div class="dish-overlay">
+                <button type="button" class="btn btn-primary btn-sm" data-preview="Yuzu Mint Cold-Pressed Cooler — Japanese yuzu citrus, muddled garden mint, sparkling spring water, and ginger zest (65 kcal).">
+                  Ingredients &amp; Macros
+                </button>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div>
+                <div class="dish-meta-row"><span>★ 4.9 (230)</span><span>• Cold</span><span>• 65 kcal</span></div>
+                <div class="dish-top">
+                  <h3>Yuzu Mint Cooler</h3>
+                  <span class="dish-price">$4.75</span>
+                </div>
+                <p>Bright cold-pressed citrus sparkle with fresh crushed mint and ginger.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="tag">Refreshing</span>
+                <button type="button" class="btn btn-primary btn-sm" data-add-item="Yuzu Mint Cooler" data-add-price="4.75">
+                  + Add to Tray
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gen-Z Interactive Feature Split: Craving Wheel + Custom Bowl Builder -->
+    <section class="section section-muted" id="builder">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Interactive Kitchen Lab</span>
+          <h2>Spin your craving or build your bowl</h2>
+          <p>Can't pick? Let the Craving Roulette decide—or customize every macro from scratch.</p>
+        </div>
+
+        <div class="genz-split">
+          <!-- Craving Roulette -->
+          <article class="spinner-card card-hover reveal">
+            <div>
+              <span class="tag">🎡 Gen-Z Craving Roulette</span>
+              <h3 style="margin:0.75rem 0 0.35rem; font-size:1.5rem;">Don't overthink dinner.</h3>
+              <p>Tap Spin and we'll match your mood to a hot dish ready in under 20 minutes.</p>
+            </div>
+
+            <div class="wheel-result" id="wheelResult">
+              <div id="wheelEmoji" style="font-size:2.5rem; margin-bottom:0.35rem;">🔥</div>
+              <strong id="wheelDishName" style="font-size:1.15rem; display:block;">Ready to spin?</strong>
+              <span id="wheelDishMeta" style="font-size:0.86rem; color:var(--text-muted);">Tap the button below for an instant chef match</span>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="spinCravingBtn">🎲 Spin Craving</button>
+              <button type="button" class="btn btn-outline" id="addSpinPickBtn" disabled>+ Add Pick</button>
+            </div>
+          </article>
+
+          <!-- Custom Bowl Builder -->
+          <article class="builder-card card-hover reveal">
+            <div class="builder-head">
+              <div>
+                <span class="tag">🛠️ Live Bowl Builder</span>
+                <h3 style="margin:0.65rem 0 0.25rem; font-size:1.5rem;">Customize every layer</h3>
+                <p style="margin:0; font-size:0.88rem;">Watch your bowl build live as you pick each layer.</p>
+              </div>
+              <span class="builder-chef-name" id="builderCustomName">The Crimson Flame</span>
+            </div>
+
+            <div class="builder-stage">
+              <div class="builder-svg-wrap" id="builderSvgWrap">
+                <svg class="builder-bowl-svg" id="builderBowlSvg" viewBox="0 0 220 220" role="img" aria-label="Live custom bowl preview">
+                  <defs>
+                    <radialGradient id="customBowlRim" cx="50%" cy="45%" r="55%">
+                      <stop offset="0%" stop-color="#fff8f1" />
+                      <stop offset="100%" stop-color="#fde6cf" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Outer shadow & bowl shell -->
+                  <circle cx="110" cy="116" r="90" fill="rgba(18, 18, 21, 0.14)" />
+                  <circle cx="110" cy="110" r="88" fill="#121215" />
+                  <circle cx="110" cy="110" r="78" fill="url(#customBowlRim)" stroke="#ffffff" stroke-width="3.5" />
+                  <circle cx="110" cy="110" r="68" fill="#fffaf3" />
+
+                  <!-- Dynamic Layers rendered by JS -->
+                  <g id="svgBaseLayer"></g>
+                  <g id="svgProteinLayer"></g>
+                  <g id="svgSauceLayer"></g>
+                  <g id="svgToppingLayer"></g>
+
+                  <!-- Animated Steam / Sizzle Puff on Ingredient Change -->
+                  <g id="svgSteamBurst" class="steam-burst" aria-hidden="true">
+                    <path d="M84 54 Q78 40 86 28" fill="none" stroke="#ff4d2e" stroke-width="3" stroke-linecap="round" />
+                    <path d="M110 48 Q104 32 112 20" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" />
+                    <path d="M134 56 Q128 42 136 30" fill="none" stroke="#ff4d2e" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Chopsticks accent -->
+                  <line x1="146" y1="22" x2="196" y2="144" stroke="#451a03" stroke-width="4.5" stroke-linecap="round" />
+                  <line x1="160" y1="18" x2="203" y2="139" stroke="#78350f" stroke-width="4.5" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div class="builder-meters">
+                <div class="meter-row">
+                  <div class="meter-label"><span>Protein</span><strong id="builderProteinVal">32g</strong></div>
+                  <div class="meter-track"><div class="meter-fill protein" id="builderProteinBar" style="width:72%;"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-label"><span>Heat Level</span><strong id="builderSpiceVal">Medium</strong></div>
+                  <div class="meter-track"><div class="meter-fill spice" id="builderSpiceBar" style="width:60%;"></div></div>
+                </div>
+                <div class="meter-tags" id="builderFlavorTags">
+                  <span class="tag">🔥 Wok-Ready</span>
+                  <span class="tag">⚡ 15 min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <span class="builder-step-label">1. Base</span>
+              <div class="choice-row" data-builder-group="base">
+                <button type="button" class="choice-pill active" data-choice="Jasmine Rice" data-kcal="240" data-price="6.00" data-protein="5" data-spice="0">Jasmine Rice</button>
+                <button type="button" class="choice-pill" data-choice="Quinoa" data-kcal="210" data-price="7.00" data-protein="8" data-spice="0">Quinoa</button>
+                <button type="button" class="choice-pill" data-choice="Wok Noodles" data-kcal="280" data-price="6.50" data-protein="7" data-spice="1">Wok Noodles</button>
+                <button type="button" class="choice-pill" data-choice="Cauliflower Rice" data-kcal="85" data-price="6.75" data-protein="4" data-spice="0">Cauliflower Rice</button>
+                <button type="button" class="choice-pill" data-choice="Herb Couscous" data-kcal="220" data-price="6.50" data-protein="7" data-spice="0">Herb Couscous</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <span class="builder-step-label">2. Protein</span>
+              <div class="choice-row" data-builder-group="protein">
+                <button type="button" class="choice-pill active" data-choice="Charred Tikka" data-kcal="260" data-price="5.50" data-protein="28" data-spice="2">Charred Tikka</button>
+                <button type="button" class="choice-pill" data-choice="Crispy Tofu" data-kcal="220" data-price="4.50" data-protein="21" data-spice="1">Crispy Tofu</button>
+                <button type="button" class="choice-pill" data-choice="Teriyaki Chicken" data-kcal="280" data-price="5.50" data-protein="30" data-spice="1">Teriyaki Chicken</button>
+                <button type="button" class="choice-pill" data-choice="Peri-Peri Paneer" data-kcal="290" data-price="5.25" data-protein="22" data-spice="2">Peri-Peri Paneer</button>
+                <button type="button" class="choice-pill" data-choice="Garlic Shrimp" data-kcal="190" data-price="6.50" data-protein="29" data-spice="1">Garlic Shrimp</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <span class="builder-step-label">3. House Glaze</span>
+              <div class="choice-row" data-builder-group="sauce">
+                <button type="button" class="choice-pill active" data-choice="Chili Sesame" data-kcal="90" data-price="1.50" data-protein="2" data-spice="3">Chili Sesame</button>
+                <button type="button" class="choice-pill" data-choice="Velvet Makhani" data-kcal="120" data-price="1.75" data-protein="3" data-spice="1">Velvet Makhani</button>
+                <button type="button" class="choice-pill" data-choice="Lemon Tahini" data-kcal="100" data-price="1.50" data-protein="3" data-spice="0">Lemon Tahini</button>
+                <button type="button" class="choice-pill" data-choice="Gochujang Honey" data-kcal="110" data-price="1.75" data-protein="2" data-spice="3">Gochujang Honey</button>
+                <button type="button" class="choice-pill" data-choice="Basil Pesto" data-kcal="130" data-price="1.75" data-protein="3" data-spice="0">Basil Pesto</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <span class="builder-step-label">4. Crunch &amp; Finish</span>
+              <div class="choice-row" data-builder-group="topping">
+                <button type="button" class="choice-pill active" data-choice="Toasted Sesame" data-kcal="25" data-price="0.00" data-protein="1" data-spice="0">Toasted Sesame</button>
+                <button type="button" class="choice-pill" data-choice="Crispy Shallots" data-kcal="45" data-price="0.75" data-protein="1" data-spice="0">Crispy Shallots</button>
+                <button type="button" class="choice-pill" data-choice="Smashed Avocado" data-kcal="95" data-price="1.50" data-protein="2" data-spice="0">Smashed Avocado</button>
+                <button type="button" class="choice-pill" data-choice="Pickled Jalapenos" data-kcal="15" data-price="0.50" data-protein="0" data-spice="2">Pickled Jalapeños</button>
+              </div>
+            </div>
+
+            <div class="builder-footer">
+              <div>
+                <span id="builderSummaryText" style="font-size:0.82rem; color:var(--text-muted); display:block;">Jasmine Rice • Charred Tikka • Chili Sesame • Toasted Sesame</span>
+                <strong id="builderPrice" style="font-size:1.45rem;">$13.00</strong>
+                <span class="tag" id="builderKcal" style="margin-left:0.4rem;">615 kcal</span>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="shareCustomBowlBtn" title="Copy shareable recipe link">Share Recipe</button>
+                <button type="button" class="btn btn-primary btn-sm" id="addCustomBowlBtn">+ Add Custom Bowl</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connected Stepper Timeline -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2>Three steps from flame to front door</h2>
+        </div>
+
+        <div class="stepper">
+          <div class="card card-hover step-node reveal">
+            <div class="step-circle">01</div>
+            <h3>Fire to Order</h3>
+            <p>Your ticket routes straight to Wok, Tandoor, Oven, or Salad stations—zero pre-cooked trays.</p>
+          </div>
+          <div class="card card-hover step-node reveal">
+            <div class="step-circle">02</div>
+            <h3>Thermal Lock</h3>
+            <p>Vented compostable boxes keep crusts crisp while sealed cups keep broths and sauces piping hot.</p>
+          </div>
+          <div class="card card-hover step-node reveal">
+            <div class="step-circle">03</div>
+            <h3>25-Min Drop</h3>
+            <p>Dedicated express riders dispatch immediately from our hub for an average 25-minute arrival.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Customer Love</span>
+          <h2>Why locals reorder every week</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover reveal">
+            <div class="stars">★★★★★</div>
+            <p>"The Charred Tikka Bowl arrived literally steaming at 11:45 PM. Pulling the lamp cord on the site is such a cool touch too."</p>
+            <strong style="display:block; margin-top:0.85rem;">Rohan M.</strong>
+            <span class="tag">Ordered 14 mins ago</span>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="stars">★★★★★</div>
+            <p>"Craving Roulette picked Gochujang Crunch Bowl for me when I couldn't decide—easily my new midnight go-to."</p>
+            <strong style="display:block; margin-top:0.85rem;">Ananya S.</strong>
+            <span class="tag">Solo Lunch Pass</span>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="stars">★★★★★</div>
+            <p>"We booked the Office Team Drop for 30 designers—every box had a person's name and allergen label on top."</p>
+            <strong style="display:block; margin-top:0.85rem;">Daniel K.</strong>
+            <span class="tag">Team Catering</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal Subscriptions -->
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Weekly Tiffins &amp; Catering</span>
+          <h2>Cloud kitchen meal passes</h2>
+          <p>Save up to 25% with scheduled weekday lunches or team office drops.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-hover pricing-card reveal">
+            <div>
+              <h3>Solo Lunch Pass</h3>
+              <p>5 freshly cooked bowls every Mon–Fri.</p>
+              <div class="price">$55 <span>/ week</span></div>
+              <ul class="feature-list">
+                <li>✓ Mix &amp; match all 4 brands</li>
+                <li>✓ Free 12:30 PM scheduled drop</li>
+                <li>✓ Pause any day before 9 AM</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Start Solo Pass</a>
+          </div>
+
+          <div class="card card-hover pricing-card featured reveal">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.5rem;">Most Popular</span>
+              <h3>Macro Pro Plan</h3>
+              <p>10 high-protein lunches &amp; dinners per week.</p>
+              <div class="price">$99 <span>/ week</span></div>
+              <ul class="feature-list">
+                <li>✓ 35g+ protein per meal guaranteed</li>
+                <li>✓ Free cold-pressed cooler daily</li>
+                <li>✓ Priority thermal dispatch</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Join Macro Plan</a>
+          </div>
+
+          <div class="card card-hover pricing-card reveal">
+            <div>
+              <h3>Office Team Drop</h3>
+              <p>Individually labeled boxes for 10–50 people.</p>
+              <div class="price">$11 <span>/ person</span></div>
+              <ul class="feature-list">
+                <li>✓ Custom dietary &amp; vegan splits</li>
+                <li>✓ Dedicated catering coordinator</li>
+                <li>✓ Single consolidated invoice</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-outline">Book Team Catering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Kitchen FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true">
+              <span>Can I order from multiple kitchen brands in one checkout?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Yes! All four concepts operate out of our central kitchen hub, so everything arrives together in one bag with one delivery fee.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How do I switch between Day and Late-Night mode?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Grab and pull down the hanging lamp cord at the top-right corner of the page (or click the cord handle) to toggle between Daylight and Late-Night mode.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>What are your kitchen hours and delivery radius?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Our kitchens fire daily from 11:00 AM to 2:00 AM within a 6 km express radius of Downtown &amp; Midtown hubs.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How do I track my food in real time?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>After placing an order, you are taken directly to our live Track Order page showing every stage—Ticket Received, Firing at Stations, 65°C+ Probe Check, Express Rider En Route, and Delivered—updating automatically without refreshing.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>What promo codes are currently active?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Use code <strong>CRISP20</strong> in your tray for 20% off any order, or <strong>LATE15</strong> for 15% off orders of $20 or more. Orders with a $30+ subtotal also unlock Free Express Delivery automatically.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Do you have vegan, gluten-free, and allergen-safe options?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Yes! We run separate vegetarian/vegan and non-vegetarian prep lines with color-coded boards. You can pick plant-based dishes or build a gluten-free Cauliflower Rice or Quinoa bowl in the Live Bowl Builder.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Can I share my custom bowl or split the bill with friends?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Yes! Click <strong>Share Recipe</strong> in the Bowl Builder to copy a link to your exact build, or open your Tray and click <strong>Split w/ Friends</strong> to split totals with a rider tip selector and share the whole tray link.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How is food kept hot and crisp during delivery?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Every hot dish undergoes a 65°C+ thermal probe check before sealing in vented compostable plant-fiber boxes, while broths and glazes travel in leak-proof cups so crusts and toppings stay crisp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path d="M4.5 13h15a7.5 7.5 0 0 1-15 0Z" fill="currentColor" />
+                <path d="M8.5 9.5c0-1.4 1.3-1.8 1.3-3.2M12 8.5c0-1.4 1.3-1.8 1.3-3.2M15.5 9.5c0-1.4 1.3-1.8 1.3-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>CraveBox Kitchen</span>
+          </a>
+          <p style="font-size:0.92rem; max-width:34ch;">
+            Delivery-only cloud kitchen crafting hot bowls, curries, sourdough flatbreads, and protein salads until 2 AM.
+          </p>
+        </div>
+
+        <div>
+          <strong>Kitchen</strong>
+          <ul class="footer-links">
+            <li><a href="index.html">Home &amp; Menu</a></li>
+            <li><a href="about.html">Kitchen Standards</a></li>
+            <li><a href="contact.html">Catering &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>Brands</strong>
+          <ul class="footer-links">
+            <li><a href="#menu">Wok &amp; Ember</a></li>
+            <li><a href="#menu">Saffron &amp; Clay</a></li>
+            <li><a href="#menu">Pesto &amp; Crust</a></li>
+            <li><a href="#menu">GreenFork Lab</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>Hubs &amp; Hours</strong>
+          <ul class="footer-links">
+            <li><a href="about.html">Downtown Central Hub</a></li>
+            <li><a href="about.html">Midtown Express Hub</a></li>
+            <li><a href="#reel">Trending Drops</a></li>
+            <li><a href="contact.html">Book Office Catering</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CraveBox Kitchen.</span>
+        <span>Open Daily • 11:00 AM – 2:00 AM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Tray Bar -->
+  <div class="floating-tray-bar" id="floatingTrayBar" aria-live="polite">
+    <div>
+      <strong id="floatingTrayLabel">0 items in tray</strong>
+      <span id="floatingTraySub" style="font-size:0.82rem; opacity:0.8; display:block;">Free delivery over $30</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="floatingViewTrayBtn">View Tray →</button>
+  </div>
+
+  <!-- Live Status / Dish Details Modal -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="margin:0;">Live Kitchen Status</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <p id="modalBody">
+        All 4 kitchen stations are firing smoothly. Current estimated prep + delivery time is 22–28 minutes.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close</button>
+        <a href="#menu" class="btn btn-primary btn-sm" data-close-modal>Browse Menu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Order Tray Modal (Promo Code + Interactive Split + Share Link) -->
+  <div class="modal-backdrop" id="trayModal" role="dialog" aria-modal="true" aria-labelledby="trayTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="trayTitle" style="margin:0;">Your Order Tray</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeTrayBtn" aria-label="Close tray">✕</button>
+      </div>
+      <div id="trayItems" class="tray-list"></div>
+
+      <div class="tray-promo-box" id="trayPromoBox">
+        <form id="promoForm" class="promo-form">
+          <input type="text" id="promoInput" class="input promo-input" placeholder="Promo code (try CRISP20)" autocomplete="off" aria-label="Promo code" />
+          <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+        </form>
+        <div class="promo-applied" id="promoApplied" hidden>
+          <span class="tag promo-active-tag" id="promoAppliedText">CRISP20 applied (-20%)</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="removePromoBtn">Remove</button>
+        </div>
+      </div>
+
+      <div id="traySummary" class="tray-summary"></div>
+
+      <div class="split-panel" id="splitPanel" hidden>
+        <div class="split-panel-head">
+          <strong>Split w/ Friends</strong>
+          <span class="tag" id="splitPerPersonBadge">$0.00 / person</span>
+        </div>
+        <div class="split-controls">
+          <div class="split-control-group">
+            <span class="split-label">People</span>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" id="splitMinusBtn" aria-label="Fewer people">−</button>
+              <span id="splitCountVal" style="min-width:22px; text-align:center; font-weight:800;">2</span>
+              <button type="button" class="qty-btn" id="splitPlusBtn" aria-label="More people">+</button>
+            </div>
+          </div>
+          <div class="split-control-group">
+            <span class="split-label">Rider Tip</span>
+            <div class="split-tip-pills" id="splitTipPills">
+              <button type="button" class="choice-pill active" data-tip="0">0%</button>
+              <button type="button" class="choice-pill" data-tip="10">10%</button>
+              <button type="button" class="choice-pill" data-tip="15">15%</button>
+            </div>
+          </div>
+        </div>
+        <div class="split-breakdown" id="splitBreakdownText"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="copyShareTrayBtn" style="width:100%; justify-content:center; margin-top:0.65rem;">
+          Copy Shareable Order Link
+        </button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:0.65rem; margin-top:1.25rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="clearTrayBtn">Clear</button>
+          <button type="button" class="btn btn-outline btn-sm" id="splitBillBtn" aria-expanded="false">Split w/ Friends</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="checkoutBtn">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth & Account Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="authModalTitle" style="margin:0;">Customer Account</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAuthBtn" aria-label="Close account modal">✕</button>
+      </div>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Real Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle" style="margin:0;">Express Kitchen Checkout</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+      </div>
+      <form id="checkoutForm" class="form-grid">
+        <div class="field">
+          <label for="coName">Recipient Name</label>
+          <input id="coName" type="text" class="input" placeholder="Priya Sharma" required />
+        </div>
+        <div class="field">
+          <label for="coPhone">Mobile Number</label>
+          <input id="coPhone" type="tel" class="input" placeholder="+1 (555) 234-8910" required />
+        </div>
+        <div class="field">
+          <label for="coAddress">Delivery Address</label>
+          <input id="coAddress" type="text" class="input" placeholder="420 Market St, Apt 8B, Downtown" required />
+        </div>
+        <div class="field">
+          <label for="coNotes">Delivery Instructions (Optional)</label>
+          <input id="coNotes" type="text" class="input" placeholder="Leave at lobby or ring bell..." />
+        </div>
+        <div class="field">
+          <label>Express Rider Tip</label>
+          <div class="split-tip-pills" id="checkoutTipPills">
+            <button type="button" class="choice-pill active" data-co-tip="0">0%</button>
+            <button type="button" class="choice-pill" data-co-tip="10">10%</button>
+            <button type="button" class="choice-pill" data-co-tip="15">15%</button>
+          </div>
+        </div>
+        <div id="checkoutTotalsSummary" class="tray-summary"></div>
+        <button type="submit" class="btn btn-primary" id="submitOrderBtn">Fire Order to Kitchen →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=3"></script>
+</body>
+</html>

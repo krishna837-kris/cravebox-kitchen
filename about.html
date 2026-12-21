@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-lamp="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Standards — CraveBox Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ff4d2e'/%3E%3Cpath d='M9 19h18a9 9 0 0 1-18 0Z' fill='%23ffffff'/%3E%3Cpath d='M13 13c0-2 2-2.5 2-4.5M18 12c0-2 2-2.5 2-4.5M23 13c0-2 2-2.5 2-4.5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="lamp-widget" id="lampWidget">
+    <div class="lamp-shade"><div class="lamp-bulb"></div></div>
+    <div class="lamp-rope-wrap" id="lampRope" role="button" tabindex="0" aria-label="Pull rope down to switch Day and Night theme">
+      <div class="lamp-cord" id="lampCord"></div>
+      <div class="lamp-handle"></div>
+    </div>
+    <span class="lamp-hint" id="lampHint">Pull cord down to switch theme</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+            <path d="M4.5 13h15a7.5 7.5 0 0 1-15 0Z" fill="currentColor" />
+            <path d="M8.5 9.5c0-1.4 1.3-1.8 1.3-3.2M12 8.5c0-1.4 1.3-1.8 1.3-3.2M15.5 9.5c0-1.4 1.3-1.8 1.3-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>CraveBox Kitchen</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#menu" class="nav-link">Menu</a></li>
+        <li><a href="index.html#builder" class="nav-link">Spin &amp; Build</a></li>
+        <li><a href="track.html" class="nav-link">Track Order</a></li>
+        <li><a href="about.html" class="nav-link active">Standards</a></li>
+        <li><a href="contact.html" class="nav-link">Catering</a></li>
+        <li><a href="admin.html" class="nav-link">Kitchen</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="openAuthBtn">Sign In</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openTrayBtn">
+          Tray <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:3rem;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Inside Our Cloud Kitchen</span>
+          <h1>Built exclusively for hot, hygienic delivery.</h1>
+          <p class="hero-lead">
+            Without dining rooms to manage, every square foot of CraveBox Kitchen goes into commercial prep lines,
+            temperature monitoring, and rapid rider handoffs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card card-hover reveal">
+            <span class="tag">01 • Hygiene</span>
+            <h3 style="margin:0.75rem 0 0.45rem;">🧼 Hourly Sanitization</h3>
+            <p>Color-coded prep boards, separate veg/non-veg stations, and logged hourly surface sanitization checks.</p>
+          </article>
+          <article class="card card-hover reveal">
+            <span class="tag">02 • Heat Lock</span>
+            <h3 style="margin:0.75rem 0 0.45rem;">🌡️ 65°C+ Dispatch</h3>
+            <p>Every hot bowl is probe-checked before tamper-evident sealing so your meal arrives steaming.</p>
+          </article>
+          <article class="card card-hover reveal">
+            <span class="tag">03 • Eco Kraft</span>
+            <h3 style="margin:0.75rem 0 0.45rem;">♻️ Compostable Bowls</h3>
+            <p>Plant-fiber bowls, leak-proof lids, and zero single-use foam—safe for reheating if needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Delivery Hubs</span>
+          <h2>Optimized for 25-minute drops</h2>
+          <p>Explore our menu or book recurring office meals directly from our dispatch hubs.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-hover reveal">
+            <h3>Downtown Central Kitchen</h3>
+            <p>Serving Downtown, Financial District, and Tech Park daily from 11:00 AM to 2:00 AM.</p>
+            <a href="index.html#menu" class="btn btn-primary btn-sm">Order From Downtown →</a>
+          </div>
+          <div class="card card-hover reveal">
+            <h3>Midtown Express Hub</h3>
+            <p>Dedicated to late-night bowls, sourdough flatbreads, and weekday lunch tiffins.</p>
+            <a href="contact.html" class="btn btn-outline btn-sm">Inquire About Catering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>© 2026 CraveBox Kitchen.</span>
+        <div style="display:flex; gap:1rem;">
+          <a href="index.html">Home</a>
+          <a href="about.html">Standards</a>
+          <a href="contact.html">Catering</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="trayModal" role="dialog" aria-modal="true" aria-labelledby="trayTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="trayTitle" style="margin:0;">Your Order Tray</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeTrayBtn" aria-label="Close tray">✕</button>
+      </div>
+      <div id="trayItems" class="tray-list"></div>
+
+      <div class="tray-promo-box" id="trayPromoBox">
+        <form id="promoForm" class="promo-form">
+          <input type="text" id="promoInput" class="input promo-input" placeholder="Promo code (try CRISP20)" autocomplete="off" aria-label="Promo code" />
+          <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+        </form>
+        <div class="promo-applied" id="promoApplied" hidden>
+          <span class="tag promo-active-tag" id="promoAppliedText">CRISP20 applied (-20%)</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="removePromoBtn">Remove</button>
+        </div>
+      </div>
+
+      <div id="traySummary" class="tray-summary"></div>
+
+      <div class="split-panel" id="splitPanel" hidden>
+        <div class="split-panel-head">
+          <strong>Split w/ Friends</strong>
+          <span class="tag" id="splitPerPersonBadge">$0.00 / person</span>
+        </div>
+        <div class="split-controls">
+          <div class="split-control-group">
+            <span class="split-label">People</span>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" id="splitMinusBtn" aria-label="Fewer people">−</button>
+              <span id="splitCountVal" style="min-width:22px; text-align:center; font-weight:800;">2</span>
+              <button type="button" class="qty-btn" id="splitPlusBtn" aria-label="More people">+</button>
+            </div>
+          </div>
+          <div class="split-control-group">
+            <span class="split-label">Rider Tip</span>
+            <div class="split-tip-pills" id="splitTipPills">
+              <button type="button" class="choice-pill active" data-tip="0">0%</button>
+              <button type="button" class="choice-pill" data-tip="10">10%</button>
+              <button type="button" class="choice-pill" data-tip="15">15%</button>
+            </div>
+          </div>
+        </div>
+        <div class="split-breakdown" id="splitBreakdownText"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="copyShareTrayBtn" style="width:100%; justify-content:center; margin-top:0.65rem;">
+          Copy Shareable Order Link
+        </button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:0.65rem; margin-top:1.25rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="clearTrayBtn">Clear</button>
+          <button type="button" class="btn btn-outline btn-sm" id="splitBillBtn" aria-expanded="false">Split w/ Friends</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="checkoutBtn">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth & Account Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="authModalTitle" style="margin:0;">Customer Account</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAuthBtn" aria-label="Close account modal">✕</button>
+      </div>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Real Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle" style="margin:0;">Express Kitchen Checkout</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+      </div>
+      <form id="checkoutForm" class="form-grid">
+        <div class="field">
+          <label for="coName">Recipient Name</label>
+          <input id="coName" type="text" class="input" placeholder="Priya Sharma" required />
+        </div>
+        <div class="field">
+          <label for="coPhone">Mobile Number</label>
+          <input id="coPhone" type="tel" class="input" placeholder="+1 (555) 234-8910" required />
+        </div>
+        <div class="field">
+          <label for="coAddress">Delivery Address</label>
+          <input id="coAddress" type="text" class="input" placeholder="420 Market St, Apt 8B, Downtown" required />
+        </div>
+        <div class="field">
+          <label for="coNotes">Delivery Instructions (Optional)</label>
+          <input id="coNotes" type="text" class="input" placeholder="Leave at lobby or ring bell..." />
+        </div>
+        <div class="field">
+          <label>Express Rider Tip</label>
+          <div class="split-tip-pills" id="checkoutTipPills">
+            <button type="button" class="choice-pill active" data-co-tip="0">0%</button>
+            <button type="button" class="choice-pill" data-co-tip="10">10%</button>
+            <button type="button" class="choice-pill" data-co-tip="15">15%</button>
+          </div>
+        </div>
+        <div id="checkoutTotalsSummary" class="tray-summary"></div>
+        <button type="submit" class="btn btn-primary" id="submitOrderBtn">Fire Order to Kitchen →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
